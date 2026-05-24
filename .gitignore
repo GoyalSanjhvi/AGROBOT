@@ -1,0 +1,16 @@
+# Dataset
+processed_dataset/
+
+# Generated HSV images
+HSV_Output/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Virtual environments
+venv/
+.env
