@@ -1,8 +1,19 @@
 import cv2
 
 from ColorMasks.mask import get_color_analysis
+from classifier import classify_apple
+from contour_detection import detect_rotten_regions
 
-IMAGE_PATH = r"C:\Users\Sanjhvi\Desktop\AGRO\sample_apple.png"
+# ======================================
+# IMAGE PATH
+# ======================================
+
+IMAGE_PATH = r"C:\Users\Sanjhvi\Desktop\AGRO\sample_rotten.png"
+
+# ======================================
+# LOAD IMAGE
+# ======================================
+
 image = cv2.imread(IMAGE_PATH)
 
 if image is None:
@@ -24,7 +35,7 @@ hsv = cv2.cvtColor(
 results = get_color_analysis(hsv)
 
 print("\nAPPLE ANALYSIS REPORT")
-print("-" * 30)
+print("-" * 40)
 
 green_percentage = 0
 red_percentage = 0
@@ -52,32 +63,109 @@ for color, data in results.items():
 # CLASSIFICATION
 # ======================================
 
-if brown_percentage > 40:
+status, reason = classify_apple(
+    green_percentage,
+    red_percentage,
+    brown_percentage
+)
 
-    status = "ROTTEN"
+print("\nStatus :", status)
+print("Reason :", reason)
 
-elif green_percentage > 60:
+# ======================================
+# CONTOUR DETECTION
+# ======================================
 
-    status = "UNRIPE"
+if "Brown" in results:
+
+    processed_image, contour_count, total_area = (
+        detect_rotten_regions(
+            image,
+            results["Brown"]["mask"]
+        )
+    )
 
 else:
 
-    status = "FRESH"
+    processed_image = image.copy()
+    contour_count = 0
+    total_area = 0
 
-print("\nStatus:", status)
+print(
+    f"\nRotten Regions Found: "
+    f"{contour_count}"
+)
 
-
-# ======================================
-# SHOW ORIGINAL IMAGE
-# ======================================
-
-cv2.imshow(
-    "Original Image",
-    display_image
+print(
+    f"Total Rotten Area: "
+    f"{int(total_area)} pixels"
 )
 
 # ======================================
-# SHOW ONLY DETECTED MASKS
+# DISPLAY INFORMATION ON IMAGE
+# ======================================
+
+cv2.putText(
+    processed_image,
+    f"Status: {status}",
+    (20, 40),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    1,
+    (0, 255, 0),
+    2
+)
+
+cv2.putText(
+    processed_image,
+    f"Green: {green_percentage:.1f}%",
+    (20, 80),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    0.7,
+    (0, 255, 0),
+    2
+)
+
+cv2.putText(
+    processed_image,
+    f"Red: {red_percentage:.1f}%",
+    (20, 120),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    0.7,
+    (0, 0, 255),
+    2
+)
+
+cv2.putText(
+    processed_image,
+    f"Brown: {brown_percentage:.1f}%",
+    (20, 160),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    0.7,
+    (42, 42, 165),
+    2
+)
+
+cv2.putText(
+    processed_image,
+    f"Rotten Regions: {contour_count}",
+    (20, 200),
+    cv2.FONT_HERSHEY_SIMPLEX,
+    0.7,
+    (0, 0, 255),
+    2
+)
+
+# ======================================
+# SHOW ANALYSIS IMAGE
+# ======================================
+
+cv2.imshow(
+    "Apple Analysis",
+    processed_image
+)
+
+# ======================================
+# SHOW DETECTED MASKS
 # ======================================
 
 for color, data in results.items():
@@ -88,9 +176,9 @@ for color, data in results.items():
     )
 
 # ======================================
-# DISPLAY FOR 5 SECONDS
+# KEEP WINDOWS OPEN
 # ======================================
 
-cv2.waitKey(5000)
+cv2.waitKey(0)
 
 cv2.destroyAllWindows()

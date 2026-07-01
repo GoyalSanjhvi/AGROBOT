@@ -1,0 +1,30 @@
+============================================================
+DATASET STATISTICS REPORT
+============================================================
+
+FRESHAPPLES
+----------------------------------------
+Images : 170
+Average Green  : 11.55%
+Average Red    : 26.71%
+Average Brown  : 18.93%
+Average Yellow : 8.06%
+Average Black  : 10.03%
+
+ROTTENAPPLES
+----------------------------------------
+Images : 170
+Average Green  : 0.04%
+Average Red    : 17.31%
+Average Brown  : 28.82%
+Average Yellow : 9.29%
+Average Black  : 11.29%
+
+UNRIPE APPLE
+----------------------------------------
+Images : 170
+Average Green  : 36.67%
+Average Red    : 4.10%
+Average Brown  : 24.14%
+Average Yellow : 18.58%
+Average Black  : 7.92%

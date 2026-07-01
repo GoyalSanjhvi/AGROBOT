@@ -1,0 +1,20 @@
+============================================================
+BATCH ANALYSIS REPORT
+============================================================
+FRESH      Accuracy : 96.67%
+Total Images : 120
+Correct Predictions : 116
+Wrong Predictions : 4
+
+ROTTEN     Accuracy : 70.00%
+Total Images : 170
+Correct Predictions : 119
+Wrong Predictions : 51
+
+UNRIPE     Accuracy : 72.35%
+Total Images : 170
+Correct Predictions : 123
+Wrong Predictions : 47
+
+Overall Accuracy : 77.83%
+Total Images : 460
